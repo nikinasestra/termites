@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Термит — маленькие специалисты, большие проекты</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header id="top">
+      <div class="center">
+        <h1 aria-label="Термит">
+          <span>Т</span><span>е</span><span>р</span><span>м</span><span>и</span
+          ><span>т</span>
+        </h1>
+        <p>Маленькие специалисты<br />Большие проекты</p>
+      </div>
+      <button id="more" class="small">Выпустить термитов</button>
+    </header>
+    <main>
+      <div class="tape">
+        Скоростная обработка древесины|Работаем без перерыва на обед|
+      </div>
+      <section id="about">
+        <h2>Работаем<br />без перерыва<br /><i>на обед</i></h2>
+        <button id="giant" aria-label="Рассмотреть термита" aria-pressed="false">
+          <img src="assets/images/termite-gold.webp" alt="Карандашный рисунок термита" />
+        </button>
+        <p>
+          «Термит» — строительная фирма с особой бригадой. Наши древоточцы снимают слой
+          древесины за слоем. Пока вы решаете, чем покрыть паркет, мы уже приступили к
+          обеду
+        </p>
+      </section>
+      <div class="tape second">Дуб|Ясень|Бук|Ознакомьтесь с нашим меню|</div>
+      <section id="wood">
+        <h2>Что <i>на обед?</i></h2>
+        <div id="choice">
+          <button aria-pressed="true">Дуб</button
+          ><button aria-pressed="false">Ясень</button
+          ><button aria-pressed="false">Бук</button>
+        </div>
+        <p>Проведи по дереву, чтобы прогрызть ход</p>
+        <div
+          id="board"
+          tabindex="0"
+          role="button"
+          aria-label="Прогрызть дерево. Клавиши со стрелками или пробел"
+        >
+          <strong>Всё в щепки!</strong><canvas id="grain"></canvas
+          ><img src="assets/images/termite-red.webp" id="tool" alt="" />
+        </div>
+        <div class="line small">
+          <span id="count" aria-live="polite">Съедено 0%</span
+          ><button id="reset">↻ Ещё порцию</button>
+        </div>
+      </section>
+      <section id="end">
+        <h2>Спасибо <i>за обед!</i></h2>
+      </section>
+    </main>
+    <footer><span>Влада Базанова</span></footer>
+  </body>
+</html>

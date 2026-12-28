@@ -1,0 +1,580 @@
+@font-face {
+  font-family: "Rubik Mono One";
+  src: url(../assets/fonts/RubikMonoOne-Regular.ttf) format("truetype");
+} /* Палитра и базовые стили */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  --ink: #302119;
+  --lemon: #fafaa9;
+  --red: #d93826;
+  --tape: clamp(46px, 5.4vw, 90px);
+  color: var(--ink);
+  background: var(--lemon);
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  font:
+    16px Arial,
+    sans-serif;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:hover,
+a:hover {
+  color: var(--red);
+}
+h1,
+h2 {
+  font:
+    normal 1em/0.94 "Rubik Mono One",
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+::selection {
+  background: #ef6346;
+  color: white;
+}
+section,
+header {
+  position: relative;
+  overflow: hidden;
+}
+header {
+  height: calc(100svh - var(--tape));
+  min-height: 45vw;
+  isolation: isolate;
+  cursor: crosshair;
+}
+.line,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+footer {
+  padding: 2.1vw 3.6vw;
+  background: var(--lemon);
+  padding-block: 30px;
+  justify-content: flex-end;
+}
+.small,
+footer {
+  font: bold clamp(12px, 1.12vw, 22px)/1.05 Arial;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  font-size: clamp(11px, 1vw, 22px);
+}
+/* Первый экран */
+.center {
+  position: absolute;
+  top: 49%;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: center;
+  z-index: 1;
+}
+h1 {
+  display: flex;
+  justify-content: center;
+  line-height: 1.05;
+  user-select: none;
+  font-size: 15vw;
+  letter-spacing: -0.045em;
+  padding-right: 0.04em;
+}
+h1 span {
+  display: block;
+  transition:
+    transform 0.32s,
+    color 0.32s;
+  cursor: pointer;
+}
+h1 span:hover,
+h1 span.hit {
+  transform: translateY(-0.07em) rotate(-8deg);
+  color: var(--red);
+}
+h1 span:nth-child(even):hover {
+  transform: rotate(9deg) translateY(0.06em);
+}
+.center p {
+  font:
+    normal clamp(22px, 2.55vw, 65px)/1.02 Arial,
+    sans-serif;
+  margin-top: 3.6vw;
+  font-size: 2vw;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+/* Анимация термитов */
+.bug {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  user-select: none;
+  transform: translate(-50%, -50%) rotate(var(--a));
+  width: var(--w);
+}
+.bug img {
+  display: block;
+  width: 100%;
+  animation: crawl var(--s) ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes crawl {
+  from {
+    transform: translate(10%, 14%) rotate(-5deg);
+  }
+  to {
+    transform: translate(-14%, -18%) rotate(6deg);
+  }
+}
+#more {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(11px, 1.05vw, 22px);
+}
+#more:before {
+  content: "+";
+  font: 24px Arial;
+  border: 1px solid;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+/* Бегущие строки */
+.tape {
+  height: var(--tape);
+  display: flex;
+  background: var(--red);
+  color: var(--lemon);
+  overflow: hidden;
+  align-items: center;
+  font:
+    normal clamp(22px, 2.7vw, 50px)/1 Arial,
+    sans-serif;
+  white-space: nowrap;
+  font-size: clamp(16px, 1.96vw, 44px);
+  letter-spacing: -0.025em;
+  font-family: Arial, sans-serif;
+}
+.tape span {
+  animation: run 23s linear infinite;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+} /* Адаптивные стили и настройки движения */
+@media (hover: hover) {
+  .tape:hover span {
+    animation-play-state: paused;
+  }
+}
+.stop * {
+  animation-play-state: paused !important;
+}
+@keyframes run {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* О фирме */
+#about {
+  background: var(--ink);
+  color: var(--lemon);
+  height: 58vw;
+  padding: 6vw 4vw;
+}
+#about h2 {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 5.4vw;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+#about i {
+  color: #f46752;
+}
+#about p {
+  position: absolute;
+  z-index: 2;
+  background: var(--ink);
+  box-shadow: 0 0 1vw 0.5vw var(--ink);
+  font-size: 1.32vw;
+  width: 44%;
+  line-height: 1.44;
+  letter-spacing: -0.02em;
+  bottom: 5vw;
+}
+#giant {
+  width: 54%;
+  position: absolute;
+  right: -4%;
+  top: 51%;
+  transform: translateY(-50%) rotate(-89deg) scale(var(--zoom, 1));
+  transition: transform 0.55s;
+  cursor: zoom-in;
+}
+#giant img {
+  display: block;
+  width: 100%;
+  animation: breathe 4s infinite alternate ease-in-out;
+}
+#giant[aria-pressed="true"] {
+  --zoom: 1.55;
+  cursor: zoom-out;
+}
+@keyframes breathe {
+  to {
+    transform: rotate(5deg) translateY(-4%);
+  }
+}
+.second {
+  background: var(--lemon);
+  color: var(--ink);
+}
+.second span {
+  animation-direction: reverse;
+}
+/* Выбор древесины и игровое поле */
+#wood {
+  background: #f3eee2;
+  padding: 5vw 4vw 4vw;
+  text-align: center;
+}
+#wood h2 {
+  font-size: 6.6vw;
+  letter-spacing: -0.035em;
+}
+#wood p {
+  margin: 1.8em auto 1em;
+  font-size: 1.38vw;
+  line-height: 1.35;
+}
+#choice {
+  display: flex;
+  justify-content: center;
+  gap: 4vw;
+  margin: 3vw auto;
+  font:
+    normal 4vw/1 Arial,
+    sans-serif;
+  font-size: 3.4vw;
+}
+#choice button {
+  position: relative;
+  padding: 0.2em 0.45em;
+}
+#choice [aria-pressed="true"] {
+  color: var(--red);
+}
+#choice [aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+#board {
+  position: relative;
+  height: 36vw;
+  min-height: 290px;
+  background: #4c2518;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  isolation: isolate;
+}
+#board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#board strong {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  font:
+    normal 12vw/0.9 Arial,
+    sans-serif;
+  color: var(--lemon);
+  white-space: nowrap;
+  letter-spacing: -0.08em;
+  font-size: 7.5vw;
+}
+#tool {
+  position: absolute;
+  width: clamp(74px, 10vw, 210px);
+  pointer-events: none;
+  transform: translate(-35%, -30%);
+  left: 50%;
+  top: 50%;
+}
+.line {
+  margin-top: 22px;
+}
+#reset {
+  border-bottom: 1px solid;
+  padding-bottom: 3px;
+  text-transform: uppercase;
+} /* Финальный экран */
+#end {
+  background: var(--red);
+  color: var(--lemon);
+  text-align: center;
+  padding: 7vw 0;
+}
+#end h2 {
+  font-size: 8.1vw;
+}
+#end i {
+  display: block;
+}
+#end .bug {
+  width: 16vw;
+}
+/* Вертикальные экраны */
+@media (max-aspect-ratio: 1/1) {
+  .center {
+    top: 50%;
+  }
+  .bug {
+    width: calc(var(--w) * 1.6);
+  }
+  #about {
+    padding: 10vw 5vw;
+  }
+  #wood {
+    padding-block: 12vw 7vw;
+  }
+  #choice {
+    margin: 7vw auto;
+  }
+  #wood p {
+    max-width: 78%;
+    margin-top: 1.3em;
+  }
+  #end {
+    padding: 16vw 0;
+  }
+  .line {
+    gap: 8px;
+  }
+  footer {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (min-aspect-ratio: 17/10) {
+  header {
+    min-height: 52vw;
+  }
+}
+@media (max-width: 360px) {
+  footer {
+    font-size: 9px;
+  }
+}
+h2 i,
+.center p,
+#choice,
+#board strong {
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+#end h2,
+#end h2 i {
+  font:
+    400 8.1vw/1.15 "Rubik Mono One",
+    sans-serif;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+h1,
+h2,
+h2 i {
+  font-family: "Rubik Mono One", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal;
+}
+@media (max-aspect-ratio: 1/1) {
+  .center p {
+    font-size: 3.45vw;
+    margin-top: 8vw;
+  }
+  #about {
+    height: 175vw;
+  }
+  #about h2 {
+    font-size: 7.65vw;
+  }
+  #about p {
+    width: 90%;
+    font-size: 3.02vw;
+    bottom: 7vw;
+    line-height: 1.34;
+  }
+  #giant {
+    top: 42%;
+    right: 7%;
+    width: 75%;
+  }
+  #choice {
+    font-size: 5vw;
+  }
+  #wood h2 {
+    font-size: 8.5vw;
+  }
+  #wood p {
+    font-size: 3.3vw;
+    max-width: 95%;
+  }
+  .small,
+  footer {
+    font-size: clamp(9px, 2.6vw, 16px);
+  }
+}
+.tape .divider {
+  filter: brightness(0) saturate(100%) invert(96%) sepia(20%) saturate(859%)
+    hue-rotate(350deg);
+  display: block;
+  flex: none;
+  width: 1.85em;
+  height: 1.4em;
+  margin-inline: 0.88em;
+  transform: rotate(-12deg);
+}
+.second .divider {
+  filter: none;
+  transform: rotate(168deg);
+}
+@media (max-width: 1199px) {
+  #more,
+  #reset,
+  #choice button {
+    min-height: 44px;
+  }
+  #reset {
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .small,
+  footer,
+  #more {
+    font-size: clamp(12px, 1.45vw, 16px);
+  }
+  #wood p {
+    font-size: clamp(16px, 2.2vw, 22px);
+    line-height: 1.2;
+  }
+  .tape {
+    font-size: clamp(18px, 2.5vw, 28px);
+  }
+  .center p {
+    font-size: clamp(18px, 2.8vw, 30px);
+  }
+  #about p {
+    font-size: clamp(16px, 1.9vw, 22px);
+    line-height: 1.26;
+  }
+  #board {
+    min-height: clamp(190px, 56svh, 340px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #about {
+    height: auto;
+    padding-bottom: 8vw;
+  }
+  #giant {
+    position: relative;
+    display: block;
+    top: auto;
+    right: auto;
+    width: 67%;
+    margin: 0 auto;
+    transform: rotate(-89deg) scale(var(--zoom, 1));
+  }
+  #about p {
+    position: relative;
+    width: 100%;
+    bottom: auto;
+    margin: 3vw auto 0;
+    font-size: clamp(16px, 3.2vw, 24px);
+  }
+  #choice {
+    font-size: clamp(21px, 5vw, 38px);
+  }
+  .center p {
+    font-size: clamp(17px, 4vw, 34px);
+  }
+  #board {
+    height: 60vw;
+    min-height: 260px;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  #about {
+    height: auto;
+    min-height: 62vw;
+    padding: 4vw;
+  }
+  #about p {
+    position: relative;
+    bottom: auto;
+    margin-top: 3vw;
+    width: 51%;
+    font-size: 15px;
+  }
+  #giant {
+    width: 47%;
+  }
+  #more {
+    bottom: 1%;
+  }
+}
+@media (max-width: 500px) {
+  #about p {
+    line-height: 1.35;
+  }
+  #wood p {
+    max-width: 92%;
+  }
+  .line {
+    margin-top: 10px;
+  }
+}
